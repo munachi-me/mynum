@@ -124,7 +124,7 @@ The project runs locally without any production credentials; there is no databas
 
 Flat colour only: no gradients, glassmorphism or decorative shadows. Headings use the `--font-heading` stack (Neue Haas Grotesk when the reader has it installed, falling back to Helvetica Neue); body text uses the locally bundled DM Sans files in `app/fonts`.
 
-See `AGENTS.md` for contribution rules.
+See `AGENTS.md` for contribution rules and `CHANGELOG.md` for site releases.
 
 ## Licence
 
