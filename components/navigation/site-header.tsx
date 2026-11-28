@@ -34,7 +34,7 @@ export function SiteHeader() {
   const links = [
     { href: '/', label: 'Home', match: pathname === '/' },
     { href: '/#about', label: 'About', match: false },
-    { href: '/numiq/docs', label: 'Docs', match: pathname.includes('/docs') },
+    { href: '/#products', label: 'Docs', match: false },
   ];
 
   return (
