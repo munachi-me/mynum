@@ -41,7 +41,7 @@ export function SiteHeader() {
 
         <ProductSwitcher current={productId} className="hidden sm:block" compact />
 
-        <nav aria-label="Main" className="ml-2 hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="ml-2 hidden items-center gap-1 lg:flex">
           {links.map((link) => {
             const active =
               link.href === pathname ||
@@ -87,7 +87,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <button
             type="button"
-            className="border-fd-border text-fd-muted-foreground flex size-8 items-center justify-center border md:hidden"
+            className="border-fd-border text-fd-muted-foreground flex size-8 items-center justify-center border lg:hidden"
             onClick={() => setMenuOpen((value) => !value)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -103,7 +103,7 @@ export function SiteHeader() {
       </div>
 
       {menuOpen ? (
-        <div id="mobile-menu" className="border-fd-border bg-fd-background border-t md:hidden">
+        <div id="mobile-menu" className="border-fd-border bg-fd-background border-t lg:hidden">
           <div className="mx-auto max-w-6xl px-4 py-3">
             <ProductSwitcher current={productId} className="mb-3 sm:hidden" />
             <nav aria-label="Mobile" className="flex flex-col">
