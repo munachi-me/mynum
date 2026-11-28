@@ -46,6 +46,8 @@ npm run dev        # http://localhost:3000
 | `npm run check:links`                     | Verify internal links, heading anchors and `meta.json` entries (`--external` also requests remote URLs) |
 | `npm run verify`                          | typecheck → lint → format:check → check:examples → build → check:links                                  |
 
+`.github/workflows/verify.yml` runs those steps on every pull request and on pushes to `main`, using Node 22 and `npm ci`.
+
 ## Documentation accuracy
 
 The installed packages are the source of truth, not memory or the READMEs of the upstream repositories.

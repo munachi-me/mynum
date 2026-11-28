@@ -131,7 +131,8 @@ Flat colour only. No gradients, glassmorphism, glow, decorative illustration or 
 
 - `npm run check:examples` — every named import in the docs must exist in the installed package; versions, install commands and Numviz error codes must match.
 - `npm run check:links` — internal routes, heading fragments and `meta.json` entries. Add `--external` to also request remote URLs (needs network).
-- Manual pass before shipping: product switching, sidebar navigation, search (Ctrl/Cmd + K), theme switching, mobile navigation, copy buttons, breadcrumbs, previous/next links.
+- `.github/workflows/verify.yml` runs the same checks in CI on every pull request and on pushes to `main` (Node 22, `npm ci`).
+- Manual pass before shipping: product switching, sidebar navigation, search (Ctrl/Cmd + K), theme switching, mobile navigation (390px), tablet header (768px), copy buttons, breadcrumbs, previous/next links.
 
 ## Deployment
 
