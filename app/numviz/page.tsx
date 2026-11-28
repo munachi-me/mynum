@@ -97,7 +97,7 @@ const docsLinks = [
 
 export default function NumvizLandingPage() {
   return (
-    <div data-product="numviz" className="min-h-screen bg-[#08080A] text-[#F5F5F0]">
+    <div data-product="numviz" className="min-h-screen overflow-x-clip bg-[#08080A] text-[#F5F5F0]">
       <SiteHeader />
 
       <main className="flex-1">

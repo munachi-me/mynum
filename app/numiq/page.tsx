@@ -95,7 +95,7 @@ const docsLinks = [
 
 export default function NumiqLandingPage() {
   return (
-    <div data-product="numiq" className="min-h-screen bg-[#08080A] text-[#F5F5F0]">
+    <div data-product="numiq" className="min-h-screen overflow-x-clip bg-[#08080A] text-[#F5F5F0]">
       <SiteHeader />
 
       <main className="flex-1">

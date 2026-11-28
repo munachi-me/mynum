@@ -94,7 +94,7 @@ chart.render('#chart');`;
 
 export default function HomePage() {
   return (
-    <div data-product="numiq" className="min-h-screen bg-[#08080A] text-[#F5F5F0]">
+    <div data-product="numiq" className="min-h-screen overflow-x-clip bg-[#08080A] text-[#F5F5F0]">
       <SiteHeader />
 
       <main>
@@ -109,7 +109,7 @@ export default function HomePage() {
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
           />
           <div className="relative mx-auto w-full max-w-6xl px-5 pt-16 pb-14 sm:px-8 sm:pt-24 sm:pb-20">
-            <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
               <div>
                 <div className="reveal inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1 pr-3 pl-1.5">
                   <span className="flex items-center gap-1.5 rounded-full bg-white/[0.06] px-2 py-0.5">
@@ -186,7 +186,7 @@ export default function HomePage() {
             intro="Numiq works on the data; Numviz works on how it is understood. Each package stands on its own, and neither depends on the other."
           />
 
-          <div className="mt-10 grid gap-5 lg:grid-cols-2 lg:gap-6">
+          <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
             {productList.map((product) => {
               const isNumiq = product.id === 'numiq';
               const accentText = isNumiq ? 'text-[#FFA25C]' : 'text-[#4ADE80]';
@@ -300,8 +300,8 @@ export default function HomePage() {
 
         {/* How they work together */}
         <Section id="together" className="bg-[#0A0A0E]">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14">
-            <div className="lg:sticky lg:top-24">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14">
+            <div className="min-w-0 lg:sticky lg:top-24">
               <SectionHeading
                 eyebrow="How they work together"
                 title="From raw data to meaningful insights."
@@ -321,7 +321,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <ol className="relative space-y-3">
+            <ol className="relative min-w-0 space-y-3">
               <span
                 aria-hidden="true"
                 className="absolute top-3 bottom-3 left-[1.4375rem] w-px bg-gradient-to-b from-[#FF7900]/50 via-white/10 to-[#16A34A]/50"
@@ -379,8 +379,8 @@ export default function HomePage() {
             intro="Both packages are ordinary npm dependencies: import what you need, keep the rest out of the bundle."
           />
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-14">
-            <div className="grid gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.06] sm:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-14">
+            <div className="grid min-w-0 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.06] sm:grid-cols-2">
               {developerExperience.map((item) => (
                 <div key={item.title} className="bg-[#0B0B10] p-5">
                   <h3 className="text-sm font-semibold text-[#F5F5F0]">{item.title}</h3>
@@ -391,7 +391,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0B0B10]">
+            <div className="min-w-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#0B0B10]">
               <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5">
                 <span className="font-mono text-[0.625rem] tracking-[0.1em] text-[#6A6A77] uppercase">
                   ecosystem.ts
@@ -414,7 +414,7 @@ export default function HomePage() {
 
         {/* About / philosophy */}
         <Section id="about" className="bg-[#0A0A0E]">
-          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>
               <Eyebrow>About MyNum</Eyebrow>
               <h2 className="mt-3 text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.025em] text-balance text-[#F5F5F0] sm:text-[2.125rem]">
@@ -438,7 +438,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="min-w-0 space-y-3">
               {[
                 {
                   title: 'One job per package',

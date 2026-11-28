@@ -46,7 +46,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-white/[0.07] bg-[#08080A]">
       <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_2.6fr]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_2.6fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-2.5" aria-label="MyNum home">
               <MyNumMark className="size-8" />

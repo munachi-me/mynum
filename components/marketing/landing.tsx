@@ -37,69 +37,71 @@ export function LandingHero({
         }}
       />
       <div className="relative mx-auto w-full max-w-6xl px-5 pt-12 pb-12 sm:px-8 sm:pt-16 sm:pb-14">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-          <div>
-            <div className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="size-1.5 rounded-full"
-                style={{ backgroundColor: config.accent }}
-              />
-              <Eyebrow tone={product}>{eyebrow}</Eyebrow>
-            </div>
-
-            <h1 className="mt-4 max-w-2xl text-[2rem] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-[#F5F5F0] sm:text-[2.75rem]">
-              {headline}
-            </h1>
-            <p className="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-[#9A9AA6] sm:text-base">
-              {description}
-            </p>
-
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href={config.docsBase} className={buttonStyles.primary}>
-                {docsLabel}
-                <ArrowRight
-                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="min-w-0">
+            <div>
+              <div className="flex items-center gap-2">
+                <span
                   aria-hidden="true"
+                  className="size-1.5 rounded-full"
+                  style={{ backgroundColor: config.accent }}
                 />
-              </Link>
-              <a
-                href={config.github}
-                target="_blank"
-                rel="noreferrer noopener"
-                className={buttonStyles.secondary}
-              >
-                GitHub
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={config.npm}
-                target="_blank"
-                rel="noreferrer noopener"
-                className={buttonStyles.secondary}
-              >
-                npm
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
+                <Eyebrow tone={product}>{eyebrow}</Eyebrow>
+              </div>
+
+              <h1 className="mt-4 max-w-2xl text-[2rem] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-[#F5F5F0] sm:text-[2.75rem]">
+                {headline}
+              </h1>
+              <p className="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-[#9A9AA6] sm:text-base">
+                {description}
+              </p>
+
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link href={config.docsBase} className={buttonStyles.primary}>
+                  {docsLabel}
+                  <ArrowRight
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+                <a
+                  href={config.github}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className={buttonStyles.secondary}
+                >
+                  GitHub
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={config.npm}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className={buttonStyles.secondary}
+                >
+                  npm
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div className="mt-6 flex items-center gap-2 rounded-lg border border-white/[0.08] bg-black/40 py-2 pr-2 pl-3 sm:max-w-sm">
+                <code className="min-w-0 flex-1 overflow-x-auto font-mono text-[0.75rem] whitespace-nowrap text-[#E6E6E9]">
+                  {config.install}
+                </code>
+                <CopyButton value={config.install} />
+              </div>
+              <p className="mt-3 font-mono text-[0.6875rem] text-[#6A6A77]">
+                Version documented here: {config.version}
+              </p>
             </div>
 
-            <div className="mt-6 flex items-center gap-2 rounded-lg border border-white/[0.08] bg-black/40 py-2 pr-2 pl-3 sm:max-w-sm">
-              <code className="min-w-0 flex-1 overflow-x-auto font-mono text-[0.75rem] whitespace-nowrap text-[#E6E6E9]">
-                {config.install}
-              </code>
-              <CopyButton value={config.install} />
+            <div className="logo-plate flex items-center justify-center rounded-2xl border border-white/[0.08] px-8 py-10">
+              <ProductLogo
+                product={product}
+                height={188}
+                className="h-[188px] w-auto max-w-full drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+              />
             </div>
-            <p className="mt-3 font-mono text-[0.6875rem] text-[#6A6A77]">
-              Version documented here: {config.version}
-            </p>
-          </div>
-
-          <div className="logo-plate flex items-center justify-center rounded-2xl border border-white/[0.08] px-8 py-10">
-            <ProductLogo
-              product={product}
-              height={188}
-              className="h-[188px] w-auto max-w-full drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
-            />
           </div>
         </div>
       </div>
@@ -124,8 +126,8 @@ export function CodeSection({
 }) {
   return (
     <section aria-labelledby={id} className="border-t border-white/[0.07]">
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-        <div>
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <div className="min-w-0">
           <h2
             id={id}
             className="text-xl font-semibold tracking-[-0.02em] text-[#F5F5F0] sm:text-2xl"
@@ -139,7 +141,7 @@ export function CodeSection({
           ) : null}
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0B0B10]">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#0B0B10]">
           <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5">
             <span className="font-mono text-[0.625rem] tracking-[0.1em] text-[#6A6A77] uppercase">
               example.ts
@@ -182,7 +184,7 @@ export function FeatureSection({
           <p className="mt-3 max-w-2xl text-[0.875rem] leading-relaxed text-[#9A9AA6]">{intro}</p>
         ) : null}
 
-        <dl className="mt-9 grid gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.06] sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-9 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.06] sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <div key={feature.title} className="bg-[#0B0B10] p-5">
               <dt className="text-[0.875rem] font-semibold text-[#F5F5F0]">{feature.title}</dt>
