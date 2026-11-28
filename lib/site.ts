@@ -11,18 +11,23 @@ const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERC
 const fallbackUrl = vercelHost ? `https://${vercelHost}` : 'http://localhost:3000';
 
 export const siteConfig = {
-  /** Website title used in metadata and the document head. */
-  name: process.env.NEXT_PUBLIC_SITE_NAME ?? 'Numiq Documentation',
+  /** Parent brand. The website represents the ecosystem, not a single package. */
+  name: process.env.NEXT_PUBLIC_SITE_NAME ?? 'MyNum',
+  /** Short statement used next to the wordmark. */
+  tagline: 'Developer tools for data',
   /** One-sentence description used for the homepage and social cards. */
   description:
     process.env.NEXT_PUBLIC_SITE_DESCRIPTION ??
-    'Documentation for Numiq, a data analysis engine, and Numviz, a data visualization library for JavaScript and TypeScript.',
+    'MyNum brings together Numiq and Numviz, developer-focused JavaScript and TypeScript tools for data analysis and visualization.',
+  /** Longer supporting copy for the homepage hero. */
+  intro:
+    'Meet MyNum — an ecosystem of developer-focused tools that make data analysis and visualization simpler, more intuitive, and more accessible.',
   /** Canonical origin. Configurable; defaults to the current Vercel deployment. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? fallbackUrl).replace(/\/$/, ''),
   /** Author attribution shown in the footer. */
   author: 'munachi-me',
   authorUrl: 'https://github.com/munachi-me',
-  /** Repository that hosts this documentation website. */
+  /** Repository that hosts this website. */
   repo: 'https://github.com/munachi-me/mynum',
   /** Locale used by Open Graph metadata. */
   locale: 'en_US',

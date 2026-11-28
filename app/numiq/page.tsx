@@ -1,17 +1,21 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { SiteHeader } from '@/components/navigation/site-header';
 import { SiteFooter } from '@/components/navigation/site-footer';
-import { DocLinkList, FeatureSection, LandingHero } from '@/components/marketing/landing';
+import {
+  CodeSection,
+  DocLinkList,
+  FeatureSection,
+  LandingHero,
+} from '@/components/marketing/landing';
 import { products } from '@/lib/products';
 
 export const metadata: Metadata = {
-  title: 'Numiq — data analysis engine',
+  title: 'Numiq — JavaScript and TypeScript data analysis engine',
   description:
     'Numiq is a JavaScript and TypeScript data analysis engine: load CSV, TSV and JSON, build immutable datasets, query, aggregate, run statistics and validate pipelines.',
   alternates: { canonical: '/numiq' },
   openGraph: {
-    title: 'Numiq — data analysis engine',
+    title: 'Numiq — JavaScript and TypeScript data analysis engine',
     description: 'Load, prepare, query and analyze structured data with an immutable dataset API.',
     url: '/numiq',
   },
@@ -91,7 +95,7 @@ const docsLinks = [
 
 export default function NumiqLandingPage() {
   return (
-    <div data-product="numiq" className="flex min-h-screen flex-col">
+    <div data-product="numiq" className="min-h-screen bg-[#08080A] text-[#F5F5F0]">
       <SiteHeader />
 
       <main className="flex-1">
@@ -103,64 +107,45 @@ export default function NumiqLandingPage() {
           docsLabel="Read the Numiq docs"
         />
 
-        <section aria-labelledby="numiq-example" className="border-fd-border border-t">
-          <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-            <div>
-              <h2 id="numiq-example" className="font-heading text-2xl font-semibold tracking-tight">
-                A first analysis
-              </h2>
-              <p className="text-fd-muted-foreground mt-3 max-w-md text-sm leading-relaxed">
-                Load a sample dataset, keep the rows you care about and aggregate them by region.
-                The result is another dataset, so you can chain the next step directly.
-              </p>
-              <p className="text-fd-muted-foreground mt-4 text-sm leading-relaxed">
-                This example uses the exports documented in the{' '}
-                <Link href="/numiq/docs/api" className="font-medium text-[#c24100] hover:underline">
-                  API reference
-                </Link>
-                .
-              </p>
-            </div>
-            <pre className="border-fd-border bg-fd-muted overflow-x-auto border px-4 py-4 font-mono text-[0.8125rem] leading-relaxed">
-              <code>{`import { useSampleDataset } from "@munachi-me/numiq";
-
-const data = await useSampleDataset();
-
-const byRegion = data
-  .filter((row) => Number(row.revenue) > 0)
-  .groupBy("region")
-  .aggregate({
-    revenue: { column: "revenue", op: "sum" },
-    orders: { column: "order_id", op: "count" },
-  });
-
-console.log(byRegion.toRows());
-console.log(byRegion.describe().table());`}</code>
-            </pre>
-          </div>
-        </section>
+        <CodeSection
+          id="numiq-example"
+          title="A first analysis"
+          intro="Load the bundled sample dataset, aggregate revenue by region, and keep the result as another dataset so the next step can be chained directly."
+          code={products.numiq.sample}
+          footnote={
+            <>
+              Every named import above exists in the published{' '}
+              <code className="font-mono text-[0.75rem] text-[#C8C8D1]">@munachi-me/numiq</code>{' '}
+              package.
+            </>
+          }
+        />
 
         <FeatureSection
           id="numiq-features"
           title="What Numiq does"
           intro="Capabilities in the published 2.0.1 release. Anything not listed here is not part of the package."
+          tone="numiq"
           features={features}
         />
 
-        <section aria-labelledby="numiq-independence" className="border-fd-border border-t">
-          <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+        <section
+          aria-labelledby="numiq-independence"
+          className="border-t border-white/[0.07] bg-[#0A0A0E]"
+        >
+          <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
             <h2
               id="numiq-independence"
-              className="font-heading text-2xl font-semibold tracking-tight"
+              className="text-xl font-semibold tracking-[-0.02em] text-[#F5F5F0] sm:text-2xl"
             >
               Independent by design
             </h2>
-            <p className="text-fd-muted-foreground mt-3 max-w-2xl text-sm leading-relaxed">
+            <p className="mt-3 max-w-2xl text-[0.875rem] leading-relaxed text-[#9A9AA6]">
               Numiq has no visualization dependency and never imports Numviz. Use it in a script, a
               server action, a data pipeline or a test suite. When you also need to present the
               results, the dataset exposes plain rows that any consumer can read.
             </p>
-            <p className="text-fd-muted-foreground mt-3 max-w-2xl text-sm leading-relaxed">
+            <p className="mt-3 max-w-2xl text-[0.875rem] leading-relaxed text-[#9A9AA6]">
               The reverse is also true: Numviz does not require Numiq. The two packages share a data
               shape, not a dependency.
             </p>
