@@ -1,8 +1,8 @@
-# mynum
+# MyNum — Developer Tools for Data Analysis and Visualization
 
 The documentation website for the Numiq ecosystem: **Numiq** (data analysis engine) and **Numviz** (data visualization library).
 
-The repository is called `mynum`; the website is titled `Numiq Documentation` by default. Neither name is tied to a domain — the site title, description and canonical origin are read from environment variables (see [Configuration](#configuration)).
+The repository is called `mynum`; the website is branded **MyNum — Developer Tools for Data Analysis and Visualization**. Neither name is tied to a domain — the site title, description and canonical origin are read from environment variables (see [Configuration](#configuration)).
 
 - Homepage: `/`
 - Numiq: `/numiq` and `/numiq/docs/*`
@@ -94,7 +94,8 @@ Everything that could be site-specific is an environment variable, so the same b
 | Variable                       | Default                                                                | Used for                                 |
 | ------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`         | `https://$VERCEL_PROJECT_PRODUCTION_URL`, else `http://localhost:3000` | Canonical URLs, Open Graph URLs, sitemap |
-| `NEXT_PUBLIC_SITE_NAME`        | `Numiq Documentation`                                                  | Website title                            |
+| `NEXT_PUBLIC_SITE_NAME`        | `MyNum`                                                                | Wordmark, navigation, page-title suffix  |
+| `NEXT_PUBLIC_SITE_TITLE`       | `MyNum — Developer Tools for Data Analysis and Visualization`          | Browser tab, Open Graph, social cards    |
 | `NEXT_PUBLIC_SITE_DESCRIPTION` | Documentation summary                                                  | Homepage and social description          |
 
 Product metadata (versions, npm package names, accents) lives in `lib/products.ts` and must be updated when a package is released.

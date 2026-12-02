@@ -2,7 +2,7 @@
   "name": "mynum",
   "version": "0.1.0",
   "private": true,
-  "description": "Documentation platform for the Numiq and Numviz packages",
+  "description": "MyNum — Developer Tools for Data Analysis and Visualization. Documentation site for the Numiq and Numviz packages.",
   "license": "MIT",
   "author": "munachi-me",
   "type": "module",
