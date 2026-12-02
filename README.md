@@ -52,7 +52,7 @@ npm run dev        # http://localhost:3000
 
 The installed packages are the source of truth, not memory or the READMEs of the upstream repositories.
 
-- `@munachi-me/numiq@2.0.0` and `@munachi-me/numviz@1.0.1` are pinned in `devDependencies`.
+- `@munachi-me/numiq@2.0.2` and `@munachi-me/numviz@1.0.2` are pinned in `devDependencies`.
 - Every API page is written against the published type declarations and implementation in `node_modules`.
 - `npm run check:examples` reads every code example in `content/`, resolves each named import against the installed package (runtime exports and type declarations), and fails if a documented version, install command or Numviz error code does not match the installed package.
 - When an upstream README and the implementation disagree, the implementation wins and the discrepancy is called out on the page.

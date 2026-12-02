@@ -164,11 +164,34 @@ parsing, datasets, statistics, pipelines over in-memory data — works unchanged
 
 ## Patch releases after 2.0.0
 
-`2.0.1` is a corrective release with no public API change. It fixes `chunkDelimited()` so
-records are pulled from the tokenizer one at a time instead of tokenizing the whole input
+`2.0.1` and `2.0.2` are corrective releases with no public API change. Valid programs behave
+the same on all three 2.0.x versions.
+
+`2.0.2` fixes row numbers in chunked reads. `chunkDelimited()` re-parses each chunk as
+header-then-rows so casting and inference match a whole-file load, but row numbers used to
+restart at 1 inside every chunk: a malformed fourth record that landed in the third chunk was
+reported as `Row 1`, in both thrown `FormatError` messages and `importReport` warnings. Row
+numbers are now counted across the file, so a chunked read and a whole-file read of the same
+input produce identical messages. `skipRows` still applies before counting.
+
+```ts
+import { chunkDelimited, parseDelimited } from '@munachi-me/numiq';
+
+const csv = ['id,score', '1,10', '2,20', '3,30', '4,40', '5,five'].join('\n');
+const options = { schema: { id: 'int', score: 'int' }, onInvalid: 'null' as const };
+
+parseDelimited(csv, { format: 'csv', ...options }).importReport?.warnings[0]?.row; // 5
+
+for (const chunk of chunkDelimited(csv, 'csv', { ...options, chunkSize: 2 })) {
+  // 2.0.1 reported row 1 here when the failure fell in a later chunk
+  chunk.importReport?.warnings[0]?.row; // 5
+}
+```
+
+`2.0.1` pulls records from the tokenizer one at a time instead of tokenizing the whole input
 before the first chunk, which lowers peak memory during a fold and defers a malformed-record
 error until iteration reaches it. It also tightens `isInterchangePayload()` validation, which
-now checks the whole payload contract rather than four fields. Valid programs behave the same.
+now checks the whole payload contract rather than four fields.
 
 ## Migrating to 2.0.0
 

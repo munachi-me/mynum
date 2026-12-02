@@ -7,6 +7,25 @@ This file tracks the website repository (`mynum`), not the documented packages. 
 releases are recorded in [Numiq](https://github.com/munachi-me/numiq/blob/main/CHANGELOG.md)
 and [Numviz](https://github.com/munachi-me/numviz/blob/main/CHANGELOG.md).
 
+## [1.0.1] - 2026-11-28
+
+Documentation update for `@munachi-me/numiq` 2.0.2, which was released after 1.0.0.
+
+### Changed
+
+- Numiq version references raised from 2.0.1 to 2.0.2 across installation, getting
+  started, examples and the API reference; `@munachi-me/numiq` in `devDependencies` and
+  `lib/products.ts` follow, so `check:examples` enforces the new pin.
+- "Patch releases after 2.0.0" now covers 2.0.2: chunked reads report error and warning
+  row numbers counted across the file instead of restarting inside each chunk, with a
+  worked example showing a whole-file read and a `chunkSize: 2` read agreeing on `Row 5`.
+- `chunkDelimited()` and the "Large files" guide state that per-chunk parsing matches a
+  whole-file load, including row numbers.
+- `collectChunks()` is documented as returning a dataset whose `importReport` is `null`;
+  per-chunk warnings are dropped, so read them from `chunkDelimited()` instead.
+
+Numviz is unchanged: `munachi-me/numviz` `main` is identical to the `v1.0.2` tag.
+
 ## [1.0.0] - 2026-11-28
 
 First release of the documentation platform, covering `@munachi-me/numiq` 2.0.1 and

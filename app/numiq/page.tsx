@@ -124,7 +124,7 @@ export default function NumiqLandingPage() {
         <FeatureSection
           id="numiq-features"
           title="What Numiq does"
-          intro="Capabilities in the published 2.0.1 release. Anything not listed here is not part of the package."
+          intro="Capabilities in the published 2.0.2 release. Anything not listed here is not part of the package."
           tone="numiq"
           features={features}
         />

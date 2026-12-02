@@ -333,6 +333,11 @@ Lazily yields complete datasets of at most `chunkSize` rows. Returning `false` f
 `onProgress` stops the iteration, as does an aborted `signal`. Splitting happens after
 tokenizing, so a newline inside a quoted field never splits a record.
 
+Every chunk is re-parsed as header-then-rows, so casting and type inference match a
+whole-file `parseDelimited()` call. Error and warning row numbers are counted across the
+file rather than from 1 inside each chunk (fixed in `2.0.2`), so a message quoting `Row 5`
+points at the fifth data record either way.
+
 ### `reduceChunks`
 
 ```ts
@@ -353,7 +358,9 @@ Folds each chunk and drops it, for running totals over data too large to keep.
 function collectChunks(text: string, format: DelimitedFormat, options?: ChunkOptions): Dataset;
 ```
 
-Concatenates every chunk into one dataset.
+Concatenates every chunk into one dataset. The result is a plain dataset: `importReport` is
+`null`, so warnings recorded while parsing individual chunks are not carried over. Iterate
+`chunkDelimited()` and read each chunk's report when you need them.
 
 ## Table rendering
 

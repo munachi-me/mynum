@@ -69,7 +69,7 @@ const developerExperience = [
   },
 ] as const;
 
-/** Verified against `@munachi-me/numiq@2.0.1` and `@munachi-me/numviz@1.0.2`. */
+/** Verified against `@munachi-me/numiq@2.0.2` and `@munachi-me/numviz@1.0.2`. */
 const ecosystemSample = `// Numiq — analyze
 import { useSampleDataset } from '@munachi-me/numiq';
 
