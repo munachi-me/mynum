@@ -7,6 +7,30 @@ This file tracks the website repository (`mynum`), not the documented packages. 
 releases are recorded in [Numiq](https://github.com/munachi-me/numiq/blob/main/CHANGELOG.md)
 and [Numviz](https://github.com/munachi-me/numviz/blob/main/CHANGELOG.md).
 
+## [1.0.2] - 2026-11-28
+
+Site identity: the website is titled **MyNum — Developer Tools for Data Analysis and
+Visualization**.
+
+### Changed
+
+- `lib/site.ts` gains `title`, defaulting to `MyNum — Developer Tools for Data Analysis and
+Visualization` and overridable with `NEXT_PUBLIC_SITE_TITLE`. `name` stays `MyNum` and is
+  used for the wordmark and the `· MyNum` page-title suffix. `tagline` now reads
+  `Developer Tools for Data Analysis and Visualization`.
+- `app/layout.tsx` uses `siteConfig.title` for the default `<title>`, Open Graph title and
+  Twitter title; `og:site_name` and `applicationName` keep the short `MyNum`. `MyNum` is
+  added to the keyword list.
+- `app/opengraph-image.tsx` uses the full title as the image alt text.
+- `README.md` is retitled and documents `NEXT_PUBLIC_SITE_TITLE`; the stale `Numiq
+Documentation` default in the configuration table is gone.
+- `AGENTS.md` records the brand, repository and product names as three separate things.
+- `package.json` description states the brand and what the site documents.
+
+Rendered titles: `/` is `MyNum — Developer Tools for Data Analysis and Visualization`,
+product pages are `<Product> — … · MyNum`, documentation pages are `<Page> · <Product> ·
+MyNum`.
+
 ## [1.0.1] - 2026-11-28
 
 Documentation update for `@munachi-me/numiq` 2.0.2, which was released after 1.0.0.

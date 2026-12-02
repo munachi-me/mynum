@@ -19,7 +19,7 @@ Guidance for anyone — human or agent — working in this repository.
 - **Numiq** — `@munachi-me/numiq` — data analysis engine.
 - **Numviz** — `@munachi-me/numviz` — data visualization library.
 
-The website is titled `Numiq Documentation` by default (`NEXT_PUBLIC_SITE_NAME`). The repository name (`mynum`) and the website title are separate things: do not rename the packages, and do not hardcode a domain.
+The website is branded **MyNum — Developer Tools for Data Analysis and Visualization** (`NEXT_PUBLIC_SITE_TITLE`, with `MyNum` as the short name in `NEXT_PUBLIC_SITE_NAME`). The repository name (`mynum`), the site brand (`MyNum`) and the product names (`Numiq`, `Numviz`) are separate things: do not rename the packages, and do not hardcode a domain.
 
 ## Commands
 

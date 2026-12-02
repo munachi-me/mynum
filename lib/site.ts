@@ -13,8 +13,12 @@ const fallbackUrl = vercelHost ? `https://${vercelHost}` : 'http://localhost:300
 export const siteConfig = {
   /** Parent brand. The website represents the ecosystem, not a single package. */
   name: process.env.NEXT_PUBLIC_SITE_NAME ?? 'MyNum',
+  /** Full title used for the browser tab, Open Graph and social cards. */
+  title:
+    process.env.NEXT_PUBLIC_SITE_TITLE ??
+    'MyNum — Developer Tools for Data Analysis and Visualization',
   /** Short statement used next to the wordmark. */
-  tagline: 'Developer tools for data',
+  tagline: 'Developer Tools for Data Analysis and Visualization',
   /** One-sentence description used for the homepage and social cards. */
   description:
     process.env.NEXT_PUBLIC_SITE_DESCRIPTION ??
