@@ -47,7 +47,7 @@ export const products: Record<ProductId, ProductConfig> = {
       'Load, normalize, prepare, query and analyze structured data with an immutable dataset API.',
     positioning: 'Analyze, transform, and explore datasets with a developer-friendly engine.',
     packageName: '@munachi-me/numiq',
-    version: '2.0.1',
+    version: '2.0.2',
     install: 'npm install @munachi-me/numiq',
     accent: '#FF7900',
     accentForeground: '#0A0A0A',

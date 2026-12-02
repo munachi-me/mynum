@@ -281,8 +281,9 @@ report?.delimiter; // "," for delimited input
 report?.contentType; // the response content type, for URLs
 ```
 
-`importReport` is `null` for datasets built with `createDataset`, and for derived datasets
-such as `head()` and `tail()`.
+`importReport` is `null` for datasets built with `createDataset`, for derived datasets such as
+`head()` and `tail()`, and for `collectChunks()`, which merges chunk datasets and discards
+their reports.
 
 ## Warnings versus errors
 
@@ -330,6 +331,14 @@ const all = collectChunks(text, 'csv', { chunkSize: 10_000 });
 
 Splitting happens after tokenizing, not before, because a newline inside a quoted field is
 data. The gain is peak memory, not speed.
+
+Each chunk is parsed as header-then-rows, so its types and casting rules match a whole-file
+load, and row numbers in `FormatError` messages and `importReport` warnings count across the
+file rather than restarting inside each chunk. That parity is what `2.0.2` fixed; on `2.0.1`
+a failure in the third chunk was reported as `Row 1`.
+
+`collectChunks()` returns one dataset but drops the per-chunk reports, so its `importReport`
+is `null`. Read the report on each chunk from `chunkDelimited()` when you need the warnings.
 
 ## Sample dataset
 
